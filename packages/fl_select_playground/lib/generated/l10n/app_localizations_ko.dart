@@ -148,6 +148,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get headerOptions => '헤더 옵션';
 
   @override
+  String get controlAffinity => '선택 버튼 위치';
+
+  @override
+  String get defaultAffinity => '기본값';
+
+  @override
+  String get leadingAffinity => '앞';
+
+  @override
+  String get trailingAffinity => '뒤';
+
+  @override
   String get leadingOption => '앞쪽 위젯';
 
   @override

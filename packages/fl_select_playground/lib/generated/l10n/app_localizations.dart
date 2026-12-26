@@ -378,6 +378,30 @@ abstract class AppLocalizations {
   /// **'Header Options'**
   String get headerOptions;
 
+  /// No description provided for @controlAffinity.
+  ///
+  /// In en, this message translates to:
+  /// **'Control affinity'**
+  String get controlAffinity;
+
+  /// No description provided for @defaultAffinity.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultAffinity;
+
+  /// No description provided for @leadingAffinity.
+  ///
+  /// In en, this message translates to:
+  /// **'Leading'**
+  String get leadingAffinity;
+
+  /// No description provided for @trailingAffinity.
+  ///
+  /// In en, this message translates to:
+  /// **'Trailing'**
+  String get trailingAffinity;
+
   /// No description provided for @leadingOption.
   ///
   /// In en, this message translates to:

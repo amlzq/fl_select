@@ -148,6 +148,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get headerOptions => 'Kopfzeilenoptionen';
 
   @override
+  String get controlAffinity => 'Position des Auswahlfelds';
+
+  @override
+  String get defaultAffinity => 'Standard';
+
+  @override
+  String get leadingAffinity => 'Vorne';
+
+  @override
+  String get trailingAffinity => 'Hinten';
+
+  @override
   String get leadingOption => 'Vorderes Element';
 
   @override

@@ -148,6 +148,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get headerOptions => 'ヘッダーオプション';
 
   @override
+  String get controlAffinity => '選択ボタンの位置';
+
+  @override
+  String get defaultAffinity => '既定';
+
+  @override
+  String get leadingAffinity => '先頭';
+
+  @override
+  String get trailingAffinity => '末尾';
+
+  @override
   String get leadingOption => '先頭ウィジェット';
 
   @override

@@ -148,6 +148,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get headerOptions => 'Opsi header';
 
   @override
+  String get controlAffinity => 'Posisi kontrol';
+
+  @override
+  String get defaultAffinity => 'Bawaan';
+
+  @override
+  String get leadingAffinity => 'Depan';
+
+  @override
+  String get trailingAffinity => 'Belakang';
+
+  @override
   String get leadingOption => 'Komponen depan';
 
   @override

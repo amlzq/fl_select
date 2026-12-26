@@ -13,11 +13,15 @@ SelectChipVariant _chipVariant(TileVariant v) => v == TileVariant.outlined
     ? SelectChipVariant.outlined
     : SelectChipVariant.filled;
 
-Widget _radioBuilder(BuildContext context, bool selected) =>
-    MyRadio(value: selected);
+Widget _radioBuilder(BuildContext context, bool selected) => SizedBox(
+  width: 32,
+  child: Center(child: MyRadio(value: selected)),
+);
 
-Widget _checkboxBuilder(BuildContext context, bool selected) =>
-    MyCheckbox(value: selected);
+Widget _checkboxBuilder(BuildContext context, bool selected) => SizedBox(
+  width: 32,
+  child: Center(child: MyCheckbox(value: selected)),
+);
 
 /// Loader trio (entries / current selection / reset selection) for a single
 /// delegate family. Keeping them together lets the playground swap a whole

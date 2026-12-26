@@ -1,3 +1,4 @@
+import 'package:fl_select/fl_select.dart';
 import 'package:fl_select_playground/main.dart';
 import 'package:fl_select_playground/playground_l10n.dart';
 import 'package:fl_select_playground/url_state.dart';
@@ -40,6 +41,24 @@ void main() {
     expect(find.text('Playground'), findsOneWidget);
     expect(find.textContaining('1.2.3'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('control affinity updates and resets the preview theme', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    for (final (label, affinity) in [
+      ('Trailing', SelectControlAffinity.trailing),
+      ('Leading', SelectControlAffinity.leading),
+      ('Default', null),
+    ]) {
+      final option = find.text(label);
+      await tester.ensureVisible(option);
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      final theme = tester.widget<SelectTheme>(find.byType(SelectTheme).first);
+      expect(theme.data.listTileTheme.controlAffinity, affinity);
+    }
   });
 
   testWidgets('renders in every supported language', (tester) async {

@@ -39,6 +39,7 @@ void main() {
         headerLeading: true,
         headerTrailing: true,
         centerTitle: false,
+        controlAffinity: SelectControlAffinity.trailing,
         brightness: Brightness.dark,
       ),
       language: PlaygroundLanguage.chineseTw,
@@ -68,6 +69,7 @@ void main() {
     expect(decoded.params.headerLeading, isTrue);
     expect(decoded.params.headerTrailing, isTrue);
     expect(decoded.params.centerTitle, isFalse);
+    expect(decoded.params.controlAffinity, SelectControlAffinity.trailing);
     expect(decoded.params.brightness, Brightness.dark);
     expect(decoded.language, PlaygroundLanguage.chineseTw);
     expect(decoded.themeMode, ThemeMode.light);

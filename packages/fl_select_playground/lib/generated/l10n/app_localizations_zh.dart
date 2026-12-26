@@ -148,6 +148,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get headerOptions => '标题栏选项';
 
   @override
+  String get controlAffinity => '选择控件位置';
+
+  @override
+  String get defaultAffinity => '默认';
+
+  @override
+  String get leadingAffinity => '前置';
+
+  @override
+  String get trailingAffinity => '后置';
+
+  @override
   String get leadingOption => '前置组件';
 
   @override
@@ -352,6 +364,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get headerOptions => '标题栏选项';
+
+  @override
+  String get controlAffinity => '选择控件位置';
+
+  @override
+  String get defaultAffinity => '默认';
+
+  @override
+  String get leadingAffinity => '前置';
+
+  @override
+  String get trailingAffinity => '后置';
 
   @override
   String get leadingOption => '前置组件';
@@ -560,6 +584,18 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get headerOptions => '標題欄選項';
 
   @override
+  String get controlAffinity => '選取控制項位置';
+
+  @override
+  String get defaultAffinity => '預設';
+
+  @override
+  String get leadingAffinity => '前置';
+
+  @override
+  String get trailingAffinity => '後置';
+
+  @override
   String get leadingOption => '前置元件';
 
   @override
@@ -766,6 +802,18 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get headerOptions => '標題列選項';
 
   @override
+  String get controlAffinity => '選取控制項位置';
+
+  @override
+  String get defaultAffinity => '預設';
+
+  @override
+  String get leadingAffinity => '前置';
+
+  @override
+  String get trailingAffinity => '後置';
+
+  @override
   String get leadingOption => '前置元件';
 
   @override
@@ -970,6 +1018,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get headerOptions => '標題欄選項';
+
+  @override
+  String get controlAffinity => '選取控制項位置';
+
+  @override
+  String get defaultAffinity => '預設';
+
+  @override
+  String get leadingAffinity => '前置';
+
+  @override
+  String get trailingAffinity => '後置';
 
   @override
   String get leadingOption => '前置元件';

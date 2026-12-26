@@ -148,6 +148,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get headerOptions => 'Opções de cabeçalho';
 
   @override
+  String get controlAffinity => 'Posição do seletor';
+
+  @override
+  String get defaultAffinity => 'Padrão';
+
+  @override
+  String get leadingAffinity => 'Início';
+
+  @override
+  String get trailingAffinity => 'Fim';
+
+  @override
   String get leadingOption => 'Componente inicial';
 
   @override

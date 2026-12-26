@@ -148,6 +148,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get headerOptions => 'Header Options';
 
   @override
+  String get controlAffinity => 'Control affinity';
+
+  @override
+  String get defaultAffinity => 'Default';
+
+  @override
+  String get leadingAffinity => 'Leading';
+
+  @override
+  String get trailingAffinity => 'Trailing';
+
+  @override
   String get leadingOption => 'Leading';
 
   @override

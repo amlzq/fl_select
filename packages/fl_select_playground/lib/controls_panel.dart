@@ -71,6 +71,7 @@ class ControlsPanel extends StatelessWidget {
       PlaygroundControl.spacing => _buildSpacing(),
       PlaygroundControl.runSpacing => _buildRunSpacing(),
       PlaygroundControl.cascadingScrollable => _buildCascadingScrollable(),
+      PlaygroundControl.controlAffinity => _buildControlAffinity(),
       PlaygroundControl.brightness => _buildBrightness(),
       PlaygroundControl.seedColor => _buildSeedColor(),
       PlaygroundControl.useMaterial3 => _buildUseMaterial3(),
@@ -360,6 +361,36 @@ class ControlsPanel extends StatelessWidget {
       ],
     );
   }
+
+  Widget _buildControlAffinity() => ControlGroup(
+    children: [
+      SectionTitle(
+        l10n.controlAffinity,
+        techParam: 'SelectListTileTheme.controlAffinity',
+      ),
+      SegmentedButton<SelectControlAffinity?>(
+        showSelectedIcon: false,
+        selected: {params.controlAffinity},
+        onSelectionChanged: (values) => onChanged(
+          params.copyWith(
+            controlAffinity: values.first,
+            clearControlAffinity: values.first == null,
+          ),
+        ),
+        segments: [
+          ButtonSegment(value: null, label: Text(l10n.defaultAffinity)),
+          ButtonSegment(
+            value: SelectControlAffinity.leading,
+            label: Text(l10n.leadingAffinity),
+          ),
+          ButtonSegment(
+            value: SelectControlAffinity.trailing,
+            label: Text(l10n.trailingAffinity),
+          ),
+        ],
+      ),
+    ],
+  );
 
   Widget _buildBrightness() {
     return ControlGroup(

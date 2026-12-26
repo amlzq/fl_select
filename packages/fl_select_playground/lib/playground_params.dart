@@ -16,6 +16,7 @@ class PlaygroundParams {
   final EntryPoint entryPoint;
   final Delegate delegate;
   final SelectionMode selectionMode;
+  final SelectControlAffinity? controlAffinity;
 
   /// Geometry of [GridSelectDelegate]: column count, tile aspect ratio and
   /// the two gutters.
@@ -92,6 +93,7 @@ class PlaygroundParams {
     this.headerLeading = false,
     this.headerTrailing = false,
     this.centerTitle = true,
+    this.controlAffinity,
     this.brightness,
   });
 
@@ -116,6 +118,8 @@ class PlaygroundParams {
     bool? headerLeading,
     bool? headerTrailing,
     bool? centerTitle,
+    SelectControlAffinity? controlAffinity,
+    bool clearControlAffinity = false,
     Brightness? brightness,
     // Nullable fields need an explicit "clear" flag because `?? this.x` cannot
     // tell "not provided" apart from "provided as null".
@@ -142,6 +146,9 @@ class PlaygroundParams {
       headerLeading: headerLeading ?? this.headerLeading,
       headerTrailing: headerTrailing ?? this.headerTrailing,
       centerTitle: centerTitle ?? this.centerTitle,
+      controlAffinity: clearControlAffinity
+          ? null
+          : controlAffinity ?? this.controlAffinity,
       brightness: clearBrightness ? null : (brightness ?? this.brightness),
     );
   }
@@ -196,6 +203,8 @@ enum PlaygroundControl {
 
   /// Theme seed color swatches.
   seedColor,
+
+  controlAffinity,
 
   /// Light / dark brightness of the preview.
   brightness,
@@ -308,13 +317,17 @@ abstract final class PlaygroundControlSpec {
   /// The full control list the panel renders for [params], in display order:
   /// entry-point private, then the delegate picker with the delegate private
   /// ones, then common.
-  static List<PlaygroundControl> visibleControls(PlaygroundParams params) =>
-      <PlaygroundControl>[
-        ...?entryPointPrivateControls[params.entryPoint],
-        if (isDelegateVisible(params.entryPoint)) ...<PlaygroundControl>[
-          PlaygroundControl.delegate,
-          ...?delegatePrivateControls[params.delegate],
-        ],
-        ...commonControls,
-      ];
+  static List<PlaygroundControl> visibleControls(
+    PlaygroundParams params,
+  ) => <PlaygroundControl>[
+    ...?entryPointPrivateControls[params.entryPoint],
+    if (isDelegateVisible(params.entryPoint)) ...<PlaygroundControl>[
+      PlaygroundControl.delegate,
+      ...?delegatePrivateControls[params.delegate],
+    ],
+    if (params.entryPoint == EntryPoint.bar ||
+        (params.delegate != Delegate.grid && params.delegate != Delegate.wrap))
+      PlaygroundControl.controlAffinity,
+    ...commonControls,
+  ];
 }

@@ -148,6 +148,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get headerOptions => 'Opciones de encabezado';
 
   @override
+  String get controlAffinity => 'Posición del selector';
+
+  @override
+  String get defaultAffinity => 'Predet.';
+
+  @override
+  String get leadingAffinity => 'Inicio';
+
+  @override
+  String get trailingAffinity => 'Final';
+
+  @override
   String get leadingOption => 'Elemento inicial';
 
   @override

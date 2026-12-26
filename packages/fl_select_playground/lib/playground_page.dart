@@ -187,51 +187,58 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
         viewPadding: zeroInsets ? EdgeInsets.zero : null,
         viewInsets: zeroInsets ? EdgeInsets.zero : null,
       );
-      return Theme(
-        data: paramThemeWithExtensions,
-        child: MediaQuery(
-          data: mq,
-          child: Navigator(
-            // Use `pages` (not `onGenerateRoute`): `onGenerateRoute` is only
-            // invoked once, so the captured initial route would never reflect
-            // later parameter/theme changes and switching the entry point would
-            // appear to do nothing. With `pages` the base screen stays in sync
-            // with the latest `themedScreen`, while `showDialog` /
-            // `showModalBottomSheet` still push their routes on top.
-            onDidRemovePage: (page) {
-              // The base phone screen must never be removed. Pushed dialogs /
-              // bottom sheets are route-backed (not page-backed), so this
-              // callback is only ever invoked for the base page, which we
-              // intentionally keep.
-              if (page.name == _kPhoneBaseRouteName) return;
-            },
-            pages: <Page<void>>[
-              MaterialPage<void>(
-                // Keep a constant key so switching the playground theme does
-                // NOT tear down and rebuild the base route: a changing key
-                // would dispose the SelectView / PopupSelectBar subtrees, drop
-                // their controllers and re-fetch select data (showing a
-                // skeleton flash) — a visible hitch. Instead the theme is
-                // applied *inside* this page via the [Theme] below, whose
-                // dependents rebuild in place (elements kept, no data reload).
-                // The entry-point switch is still handled by the keyed
-                // [EntryPointScreen] inside [buildPhoneScreen], so this
-                // constant key only concerns the base.
-                key: const ValueKey(_kPhoneBaseRouteName),
-                name: _kPhoneBaseRouteName,
-                child: Theme(
-                  data: paramThemeWithExtensions,
-                  child: buildPhoneScreen(
-                    params,
-                    delegate,
-                    l10n,
-                    data: _dataSource,
-                    delegateCache: _delegateCache,
-                    selectionCache: _selectionCache,
+      return SelectTheme(
+        data: SelectThemeData(
+          listTileTheme: SelectListTileTheme(
+            controlAffinity: params.controlAffinity,
+          ),
+        ),
+        child: Theme(
+          data: paramThemeWithExtensions,
+          child: MediaQuery(
+            data: mq,
+            child: Navigator(
+              // Use `pages` (not `onGenerateRoute`): `onGenerateRoute` is only
+              // invoked once, so the captured initial route would never reflect
+              // later parameter/theme changes and switching the entry point would
+              // appear to do nothing. With `pages` the base screen stays in sync
+              // with the latest `themedScreen`, while `showDialog` /
+              // `showModalBottomSheet` still push their routes on top.
+              onDidRemovePage: (page) {
+                // The base phone screen must never be removed. Pushed dialogs /
+                // bottom sheets are route-backed (not page-backed), so this
+                // callback is only ever invoked for the base page, which we
+                // intentionally keep.
+                if (page.name == _kPhoneBaseRouteName) return;
+              },
+              pages: <Page<void>>[
+                MaterialPage<void>(
+                  // Keep a constant key so switching the playground theme does
+                  // NOT tear down and rebuild the base route: a changing key
+                  // would dispose the SelectView / PopupSelectBar subtrees, drop
+                  // their controllers and re-fetch select data (showing a
+                  // skeleton flash) — a visible hitch. Instead the theme is
+                  // applied *inside* this page via the [Theme] below, whose
+                  // dependents rebuild in place (elements kept, no data reload).
+                  // The entry-point switch is still handled by the keyed
+                  // [EntryPointScreen] inside [buildPhoneScreen], so this
+                  // constant key only concerns the base.
+                  key: const ValueKey(_kPhoneBaseRouteName),
+                  name: _kPhoneBaseRouteName,
+                  child: Theme(
+                    data: paramThemeWithExtensions,
+                    child: buildPhoneScreen(
+                      params,
+                      delegate,
+                      l10n,
+                      data: _dataSource,
+                      delegateCache: _delegateCache,
+                      selectionCache: _selectionCache,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );

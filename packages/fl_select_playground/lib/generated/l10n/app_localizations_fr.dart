@@ -148,6 +148,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get headerOptions => 'Options d\'en-tête';
 
   @override
+  String get controlAffinity => 'Position du sélecteur';
+
+  @override
+  String get defaultAffinity => 'Défaut';
+
+  @override
+  String get leadingAffinity => 'Début';
+
+  @override
+  String get trailingAffinity => 'Fin';
+
+  @override
   String get leadingOption => 'Élément initial';
 
   @override

@@ -148,6 +148,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get headerOptions => 'Tùy chọn tiêu đề';
 
   @override
+  String get controlAffinity => 'Vị trí nút chọn';
+
+  @override
+  String get defaultAffinity => 'Mặc định';
+
+  @override
+  String get leadingAffinity => 'Trước';
+
+  @override
+  String get trailingAffinity => 'Sau';
+
+  @override
   String get leadingOption => 'Thành phần trước';
 
   @override

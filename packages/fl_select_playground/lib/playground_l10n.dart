@@ -169,6 +169,10 @@ class PlaygroundL10n {
 
   // Header options (Dialog / Bottom Sheet entry points).
   String get headerOptions => _l10n.headerOptions;
+  String get controlAffinity => _l10n.controlAffinity;
+  String get defaultAffinity => _l10n.defaultAffinity;
+  String get leadingAffinity => _l10n.leadingAffinity;
+  String get trailingAffinity => _l10n.trailingAffinity;
   String get leadingOption => _l10n.leadingOption;
   String get trailingOption => _l10n.trailingOption;
   String get centerTitleOption => _l10n.centerTitleOption;

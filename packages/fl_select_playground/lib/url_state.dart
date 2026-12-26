@@ -182,6 +182,7 @@ abstract final class PlaygroundUrlCodec {
     if (p.centerTitle != d.centerTitle) {
       q['ct'] = p.centerTitle ? '1' : '0';
     }
+    if (p.controlAffinity case final affinity?) q['ca'] = affinity.name;
     if (p.brightness != d.brightness) {
       q['bm'] = p.brightness == Brightness.dark ? 'd' : 'l';
     }
@@ -257,6 +258,11 @@ abstract final class PlaygroundUrlCodec {
         headerLeading: _decodeBool(query['hl']) ?? f.headerLeading,
         headerTrailing: _decodeBool(query['ht']) ?? f.headerTrailing,
         centerTitle: _decodeBool(query['ct']) ?? f.centerTitle,
+        controlAffinity: switch (query['ca']) {
+          'leading' => SelectControlAffinity.leading,
+          'trailing' => SelectControlAffinity.trailing,
+          _ => f.controlAffinity,
+        },
         brightness: switch (query['bm']) {
           'l' => Brightness.light,
           'd' => Brightness.dark,
