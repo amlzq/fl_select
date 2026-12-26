@@ -4,6 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import '../select_theme.dart';
 import 'constants.dart';
 
+/// Position of the selection control relative to the label.
+enum SelectControlAffinity {
+  /// Before the label in reading order.
+  leading,
+
+  /// After the label in reading order.
+  trailing,
+}
+
 /// Theme configuration for the list tile, including toggle builders.
 @immutable
 class SelectListTileTheme with Diagnosticable {
@@ -14,6 +23,7 @@ class SelectListTileTheme with Diagnosticable {
     this.selectedTileColor,
     this.labelStyle,
     this.sublabelStyle,
+    this.controlAffinity,
     this.radioBuilder,
     this.checkboxBuilder,
   });
@@ -36,6 +46,10 @@ class SelectListTileTheme with Diagnosticable {
   /// Overrides the default value of the sublabel style.
   final TextStyle? sublabelStyle;
 
+  /// Overrides the default placement (leading for standard lists and
+  /// trailing for cascading lists). Null inherits the surrounding theme.
+  final SelectControlAffinity? controlAffinity;
+
   /// Overrides the default value of the radio builder.
   final ToggleWidgetBuilder? radioBuilder;
 
@@ -50,6 +64,7 @@ class SelectListTileTheme with Diagnosticable {
     Color? selectedTileColor,
     TextStyle? labelStyle,
     TextStyle? sublabelStyle,
+    SelectControlAffinity? controlAffinity,
     ToggleWidgetBuilder? radioBuilder,
     ToggleWidgetBuilder? checkboxBuilder,
   }) {
@@ -60,6 +75,7 @@ class SelectListTileTheme with Diagnosticable {
       selectedTileColor: selectedTileColor ?? this.selectedTileColor,
       labelStyle: labelStyle ?? this.labelStyle,
       sublabelStyle: sublabelStyle ?? this.sublabelStyle,
+      controlAffinity: controlAffinity ?? this.controlAffinity,
       radioBuilder: radioBuilder ?? this.radioBuilder,
       checkboxBuilder: checkboxBuilder ?? this.checkboxBuilder,
     );
@@ -78,6 +94,7 @@ class SelectListTileTheme with Diagnosticable {
       selectedTileColor: other.selectedTileColor ?? selectedTileColor,
       labelStyle: other.labelStyle ?? labelStyle,
       sublabelStyle: other.sublabelStyle ?? sublabelStyle,
+      controlAffinity: other.controlAffinity ?? controlAffinity,
       radioBuilder: other.radioBuilder ?? radioBuilder,
       checkboxBuilder: other.checkboxBuilder ?? checkboxBuilder,
     );
@@ -107,6 +124,7 @@ class SelectListTileTheme with Diagnosticable {
       ),
       labelStyle: TextStyle.lerp(a?.labelStyle, b?.labelStyle, t),
       sublabelStyle: TextStyle.lerp(a?.sublabelStyle, b?.sublabelStyle, t),
+      controlAffinity: t < 0.5 ? a?.controlAffinity : b?.controlAffinity,
       radioBuilder: t < 0.5 ? a?.radioBuilder : b?.radioBuilder,
       checkboxBuilder: t < 0.5 ? a?.checkboxBuilder : b?.checkboxBuilder,
     );
@@ -120,6 +138,7 @@ class SelectListTileTheme with Diagnosticable {
     selectedTileColor,
     labelStyle,
     sublabelStyle,
+    controlAffinity,
     radioBuilder,
     checkboxBuilder,
   );
@@ -139,7 +158,20 @@ class SelectListTileTheme with Diagnosticable {
         other.selectedTileColor == selectedTileColor &&
         other.labelStyle == labelStyle &&
         other.sublabelStyle == sublabelStyle &&
+        other.controlAffinity == controlAffinity &&
         other.radioBuilder == radioBuilder &&
         other.checkboxBuilder == checkboxBuilder;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      EnumProperty<SelectControlAffinity>(
+        'controlAffinity',
+        controlAffinity,
+        defaultValue: null,
+      ),
+    );
   }
 }

@@ -9,7 +9,7 @@ const kSelectListTileHeight = 44.0;
 
 /// Base list tile used by select views.
 ///
-/// This tile supports a selected state, optional badge, and optional trailing
+/// This tile supports a selected state, optional badge, and optional
 /// toggle widgets (radio/checkbox) used by [SelectRadioListTile] and
 /// [SelectCheckboxListTile].
 class SelectListTile extends StatelessWidget {
@@ -205,7 +205,7 @@ class _SelectListTileDefaults extends SelectListTileTheme {
   };
 }
 
-/// A select list tile with a checkbox trailing widget.
+/// A select list tile with a checkbox widget.
 class SelectCheckboxListTile extends StatelessWidget {
   final String label;
   final String? sublabel;
@@ -214,6 +214,9 @@ class SelectCheckboxListTile extends StatelessWidget {
 
   final bool checked;
   final Color? checkColor;
+
+  /// Overrides the themed position. Defaults to leading.
+  final SelectControlAffinity? controlAffinity;
 
   final ToggleWidgetBuilder? checkboxBuilder;
 
@@ -229,6 +232,7 @@ class SelectCheckboxListTile extends StatelessWidget {
     this.enabled = true,
     required this.checked,
     this.checkColor,
+    this.controlAffinity,
     this.checkboxBuilder,
     this.onTap,
   });
@@ -238,6 +242,11 @@ class SelectCheckboxListTile extends StatelessWidget {
     final SelectListTileTheme defaults = _SelectListTileDefaults(context);
     final theme = SelectListTileTheme.of(context);
 
+    final leading =
+        (controlAffinity ??
+            theme.controlAffinity ??
+            SelectControlAffinity.leading) ==
+        SelectControlAffinity.leading;
     final effectiveCheckbox =
         checkboxBuilder?.call(context, checked) ??
         theme.checkboxBuilder?.call(context, checked) ??
@@ -248,12 +257,13 @@ class SelectCheckboxListTile extends StatelessWidget {
       sublabel: sublabel,
       enabled: enabled,
       onTap: onTap,
-      trailing: effectiveCheckbox,
+      leading: leading ? effectiveCheckbox : null,
+      trailing: leading ? null : effectiveCheckbox,
     );
   }
 }
 
-/// A select list tile with a radio trailing widget.
+/// A select list tile with a radio widget.
 class SelectRadioListTile extends StatelessWidget {
   final String label;
   final String? sublabel;
@@ -261,6 +271,10 @@ class SelectRadioListTile extends StatelessWidget {
   final bool enabled;
 
   final bool selected;
+
+  /// Overrides the themed position. Defaults to leading.
+  final SelectControlAffinity? controlAffinity;
+
   final ToggleWidgetBuilder? radioBuilder;
 
   /// Called when the user taps this list tile.
@@ -274,6 +288,7 @@ class SelectRadioListTile extends StatelessWidget {
     this.sublabel,
     this.enabled = true,
     required this.selected,
+    this.controlAffinity,
     this.radioBuilder,
     this.onTap,
   });
@@ -283,6 +298,11 @@ class SelectRadioListTile extends StatelessWidget {
     final SelectListTileTheme defaults = _SelectListTileDefaults(context);
     final theme = SelectListTileTheme.of(context);
 
+    final leading =
+        (controlAffinity ??
+            theme.controlAffinity ??
+            SelectControlAffinity.leading) ==
+        SelectControlAffinity.leading;
     final effectiveRadio =
         radioBuilder?.call(context, selected) ??
         theme.radioBuilder?.call(context, selected) ??
@@ -293,7 +313,8 @@ class SelectRadioListTile extends StatelessWidget {
       sublabel: sublabel,
       enabled: enabled,
       onTap: onTap,
-      trailing: effectiveRadio,
+      leading: leading ? effectiveRadio : null,
+      trailing: leading ? null : effectiveRadio,
     );
   }
 }

@@ -14,6 +14,63 @@ const _checkboxTheme = CheckboxThemeData(
 );
 
 void main() {
+  for (final mode in SelectionMode.values) {
+    testWidgets('$mode RTL, custom builder, local and explicit overrides', (
+      tester,
+    ) async {
+      var taps = 0;
+      Widget toggle(BuildContext context, bool selected) =>
+          Icon(selected ? Icons.check : Icons.close);
+      for (final override in [null, SelectControlAffinity.trailing]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Directionality(
+                textDirection: TextDirection.rtl,
+                child: SelectTheme(
+                  data: const SelectThemeData(
+                    listTileTheme: SelectListTileTheme(
+                      controlAffinity: SelectControlAffinity.trailing,
+                    ),
+                  ),
+                  child: SelectTheme.merge(
+                    data: const SelectThemeData(
+                      listTileTheme: SelectListTileTheme(
+                        controlAffinity: SelectControlAffinity.leading,
+                      ),
+                    ),
+                    child: mode == SelectionMode.single
+                        ? SelectRadioListTile(
+                            label: 'Apple',
+                            selected: true,
+                            controlAffinity: override,
+                            radioBuilder: toggle,
+                            onTap: () => taps++,
+                          )
+                        : SelectCheckboxListTile(
+                            label: 'Apple',
+                            checked: true,
+                            controlAffinity: override,
+                            checkboxBuilder: toggle,
+                            onTap: () => taps++,
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(
+          tester.getCenter(find.byIcon(Icons.check)).dx >
+              tester.getCenter(find.text('Apple')).dx,
+          override == null,
+        );
+        await tester.tap(find.text('Apple'));
+      }
+      expect(taps, 2);
+    });
+  }
+
   group('SelectThemeData radio/checkbox defaults', () {
     test('are unset until resolved', () {
       const data = SelectThemeData();

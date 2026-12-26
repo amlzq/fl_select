@@ -1,5 +1,7 @@
 ## Unreleased
 
+- **BREAKING** Standard lists now place checkboxes and radios before the label. Cascading lists keep them after the label. To restore the previous layout, set `listTileTheme: const SelectListTileTheme(controlAffinity: SelectControlAffinity.trailing)` on the delegate or in `SelectThemeData`.
+
 - **FEATURE** add `PopupSelectBarTheme.of` and `PopupSelectButtonTheme.of`, which return an empty theme when none is registered on the ambient `Theme`.
 
 - **BUGFIX** `PopupSelectBarTheme.lerp` and `PopupSelectButtonTheme.lerp` now switch `overlayStyle` (and, for the bar, `indicator` and `unselectedIndicator`) at the midpoint instead of always keeping the starting value.

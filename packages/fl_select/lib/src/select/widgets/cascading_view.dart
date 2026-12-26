@@ -12,6 +12,7 @@ import '../select_utils.dart';
 import 'cascading_view_theme.dart';
 import 'constants.dart';
 import 'list_tile.dart';
+import 'list_tile_theme.dart';
 
 /// Renders the cascading (multi-column) item area of a category tree.
 ///
@@ -620,6 +621,9 @@ class _CascadingViewState extends State<CascadingView> {
         ? _backgroundColors[rampIndex + 1]
         : _backgroundColors.last;
 
+    final affinity =
+        SelectListTileTheme.of(context).controlAffinity ??
+        SelectControlAffinity.trailing;
     final child = ColoredBox(
       color: bgColor,
       child: ListView.builder(
@@ -636,6 +640,7 @@ class _CascadingViewState extends State<CascadingView> {
             final selected = selectedEntries.contains(entry);
             if (SelectionMode.single == widget.selectionMode) {
               return SelectRadioListTile(
+                controlAffinity: affinity,
                 label: entry.name ?? '',
                 selected: selected,
                 radioBuilder: widget.radioBuilder,
@@ -646,6 +651,7 @@ class _CascadingViewState extends State<CascadingView> {
               );
             } else {
               return SelectCheckboxListTile(
+                controlAffinity: affinity,
                 label: entry.name ?? '',
                 checked: selected,
                 checkboxBuilder: widget.checkboxBuilder,

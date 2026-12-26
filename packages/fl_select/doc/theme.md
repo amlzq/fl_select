@@ -29,6 +29,26 @@ Resolve global tokens with the helpers on `SelectTheme` rather than reading
 | `SelectTheme.radioThemeOf` | `ThemeData.radioTheme` |
 | `SelectTheme.checkboxThemeOf` | `ThemeData.checkboxTheme` |
 
+## Checkbox and radio placement
+
+Standard lists put the control before the label. Cascading lists put it after
+the label on selectable leaves. Both positions follow the reading direction,
+including in RTL layouts.
+
+To keep the previous trailing placement everywhere, set this field on
+`SelectThemeData` or on an individual delegate for a local override.
+
+```dart
+listTileTheme: const SelectListTileTheme(
+  controlAffinity: SelectControlAffinity.trailing,
+),
+```
+
+Use `SelectControlAffinity.leading` to put controls first in both layouts.
+Leaving the field null inherits the surrounding theme and then the list
+default. Custom radio and checkbox builders use the same placement. A full
+row returned by `itemBuilder` controls its own layout.
+
 ## Global tokens
 
 ### `selectedColor`

@@ -172,6 +172,50 @@ List<Color> _columnColors(WidgetTester tester) => tester
     .toList();
 
 void main() {
+  for (final mode in SelectionMode.values) {
+    testWidgets('$mode cascade control placement and theme overrides', (
+      tester,
+    ) async {
+      final entry = SelectTextEntry<dynamic>(id: 'a', name: 'Apple');
+      final category = SelectCategoryEntry<dynamic>(
+        id: 'fruit',
+        name: 'Fruit',
+        children: {entry},
+      );
+      final control = find.byType(
+        mode == SelectionMode.single ? Radio<int> : Checkbox,
+      );
+      for (final affinity in [
+        null,
+        SelectControlAffinity.leading,
+        SelectControlAffinity.trailing,
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SelectTheme(
+                data: SelectThemeData(
+                  listTileTheme: SelectListTileTheme(controlAffinity: affinity),
+                ),
+                child: CascadingView(
+                  category: category,
+                  entries: [entry],
+                  selectionMode: mode,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          tester.getCenter(control).dx <
+              tester.getCenter(find.text('Apple')).dx,
+          affinity == SelectControlAffinity.leading,
+        );
+      }
+    });
+  }
+
   group('CascadingView', () {
     testWidgets('shows the category name as a title by default', (
       tester,

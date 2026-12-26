@@ -86,6 +86,9 @@ class _MyAppState extends State<MyApp> {
                       // chipBarTheme: SelectChipBarTheme(
                       //   variant: SelectChipVariant.outlined,
                       // ),
+                      listTileTheme: SelectListTileTheme(
+                        controlAffinity: SelectControlAffinity.trailing,
+                      ),
                     ),
                   ),
                   PopupSelectButtonTheme(

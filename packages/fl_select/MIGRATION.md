@@ -1,5 +1,42 @@
 # Migration Guide
 
+## Unreleased
+
+### Checkbox and radio placement
+
+Standard lists now show checkboxes and radio buttons **before the label**
+(`leading`), including standard lists inside categories. Cascading lists still
+show them **after the label** (`trailing`). Both positions follow the reading
+direction. If these defaults suit your app, no code changes are needed.
+
+To restore the previous layout across your app, set `listTileTheme` in your
+existing `SelectThemeData`.
+
+```dart
+const SelectThemeData(
+  listTileTheme: SelectListTileTheme(
+    controlAffinity: SelectControlAffinity.trailing,
+  ),
+)
+```
+
+To restore the previous layout for just one list, set the same property on
+its delegate. A delegate's explicit placement overrides the surrounding theme.
+
+```diff
+ ListSelectDelegate(
+   entries: entries,
++  listTileTheme: const SelectListTileTheme(
++    controlAffinity: SelectControlAffinity.trailing,
++  ),
+ )
+```
+
+If you already configure `listTileTheme`, add `controlAffinity` alongside
+your existing options. Use `SelectControlAffinity.leading` to place controls
+first even in cascading lists. Omit the field or leave it `null` to inherit
+the surrounding theme and fall back to the list's default.
+
 ## MIGRATE TO 0.17.0
 
 ### `SelectThemeData` holds only overrides
