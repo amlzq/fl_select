@@ -28,7 +28,10 @@ Run a single package's tests: `cd packages/<pkg> && flutter test`.
 Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`.
 
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
-- Scopes: `fl_select`, `fl_select_genui`, `fl_select_playground` (omit when a change spans packages)
+- Scopes: `fl_select`, `fl_select_genui`, `fl_select_playground` (omit for PR titles spanning multiple packages)
+- Group commits by package. Commit changes to each package separately
+  using its package scope. Commit repository-level changes separately
+  without a scope.
 - Breaking changes: add `!` after the type/scope, e.g. `refactor(fl_select_genui)!: migrate from genui to a2ui`
 - PRs are squash-merged, so the **PR title** becomes the commit message and must follow this format.
 
@@ -36,4 +39,8 @@ Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): 
 
 - Update the affected package's `CHANGELOG.md` (under `Unreleased`) for user-visible changes.
 - Add or update tests for behavior changes.
+- Mirror `lib/src/` under `test/` using `<filename>_test.dart`.
+  Keep tests in the corresponding source file's test file.
+  For cross-file features, distribute tests across the corresponding
+  test files instead of creating a separate feature-named test file.
 - Do not hand-edit generated files, `pubspec.lock`, or bump versions unless asked.
