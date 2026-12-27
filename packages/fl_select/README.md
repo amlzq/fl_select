@@ -1,6 +1,6 @@
 [![codecov](https://codecov.io/gh/amlzq/fl_select/graph/badge.svg?token=CTUREA7AHU)](https://codecov.io/gh/amlzq/fl_select)
 
-A Flutter package for building **selection** UIs (e.g. filter bar) on a composable architecture of **entry points, delegates, and layouts**. A2UI-ready, with single & multiple selection, sync/async loading, search filtering, theming, and i18n built in.
+A Flutter package for building **selection** UIs (e.g. filter bar) on a composable architecture of **presentation modes, delegates, and layouts**. A2UI-ready, with single & multiple selection, sync/async loading, search filtering, theming, and i18n built in.
 
 ![Highlights](https://raw.githubusercontent.com/amlzq/fl_select/main/screenshots/highlights.gif)
 
@@ -27,7 +27,7 @@ For rendering agent-authored JSON through the GenUI (A2UI) SDK, see the companio
 
 A composable architecture of **entry points, delegates, and layouts** — any delegate plugs into any entry point, and any layout into any category.
 
-- **5 entry points**: inline, button, bar, dialog, bottom sheet — `SelectView`, `PopupSelectButton`, `PopupSelectBar`, `showSelect`, `showModalBottomSelect`.
+- **5 presentation modes** — inline (`SelectView`), dropdown button (`PopupSelectButton`), filter bar (`PopupSelectBar`), dialog (`showSelect`), and bottom sheet (`showModalBottomSelect`).
 - **7 delegates**: `ListSelectDelegate`, `GridSelectDelegate`, `WrapSelectDelegate`, `CascadingSelectDelegate`, `TabNavSelectDelegate`, `SideNavSelectDelegate`, `ExpandableSelectDelegate`.
 - **6 category layouts**: list, grid, wrap, range slider, counter, cascading — the first five are fixed to one level, `cascading` has no depth limit.
 - Sync & async data loading.

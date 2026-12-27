@@ -1,9 +1,8 @@
 /// Public API for the `fl_select` package.
 ///
 /// This library re-exports the core select configuration types (e.g.
-/// [SelectDelegate]), the UI entry points used to render and control
-/// selection panels, and the theme classes used to style the panel's
-/// built-in widgets.
+/// [SelectDelegate]), the widgets and functions for the five presentation modes,
+/// and the theme classes used to style the panel's built-in widgets.
 library;
 
 export 'src/bottom_sheet.dart';
